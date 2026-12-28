@@ -6,7 +6,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Buka zip project
-        run: unzip -o Hafal-Alphabet-APK.zip
+        run: unzip -o Hafal-Alphabet-APK-v2.zip
+      - name: Ambil suara yang sudah pernah jadi
+        uses: actions/cache@v4
+        with:
+          path: Hafal-Alphabet-APK/app/src/main/assets/suara
+          key: suara-v1
+          save-always: true
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install edge-tts
