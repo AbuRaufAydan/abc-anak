@@ -6,7 +6,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Buka zip project
-        run: unzip -o Hafal-Alphabet-APK-v2.zip
+        run: unzip -o Hafal-Alphabet-APK-v4.zip
+      - name: Cek logo wajib ada
+        run: |
+          test -s Hafal-Alphabet-APK/logo.png || { echo "LOGO TIDAK ADA, build dibatalkan"; exit 1; }
+          test -s Hafal-Alphabet-APK/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png || { echo "IKON TIDAK ADA, build dibatalkan"; exit 1; }
       - name: Ambil suara yang sudah pernah jadi
         uses: actions/cache@v4
         with:
